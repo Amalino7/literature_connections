@@ -20,7 +20,7 @@ export default function Thread({ selected, works }: { selected: number[]; works:
 
   if (selected.length !== 2 || dims.w === 0) return <svg ref={svgRef} style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 1 }} />;
 
-  const midX = dims.w * 0.5;
+  // const midX = dims.w * 0.5;
   const midY = dims.h * 0.5;
 
   return (

@@ -1,22 +1,30 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { ERA_COLORS, ERA_ORDER } from "../data";
+import type { Work } from "../types";
 
-function groupByEra(works) {
-  const groups = {};
+function groupByEra(works: Work[]): Record<string, Work[]> {
+  const groups: Record<string, Work[]> = {};
   for (const era of ERA_ORDER) {
-    groups[era] = works.filter(w => w.era === era);
+    groups[era] = works.filter((w: Work) => w.era === era);
   }
   return groups;
 }
- 
-function Shelf({ works, selected, availableConnections, onToggleSelect }) {
-  const [openEras, setOpenEras] = useState(() => {
-    const initial = {};
-    ERA_ORDER.forEach(era => { initial[era] = true; });
+
+interface ShelfProps {
+  works: Work[];
+  selected: number[];
+  availableConnections: number[];
+  onToggleSelect: (id: number) => void;
+}
+
+function Shelf({ works, selected, availableConnections, onToggleSelect }: ShelfProps) {
+  const [openEras, setOpenEras] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    ERA_ORDER.forEach((era: string) => { initial[era] = true; });
     return initial;
   });
- 
-  const toggleEra = (era) => {
+
+  const toggleEra = (era: string) => {
     setOpenEras(prev => ({ ...prev, [era]: !prev[era] }));
   };
  
@@ -42,7 +50,7 @@ function Shelf({ works, selected, availableConnections, onToggleSelect }) {
           if (!eraWorks || eraWorks.length === 0) return null;
           const colors = ERA_COLORS[era];
           const isOpen = openEras[era];
-          const hasConnectionInEra = eraWorks.some(w => availableConnections.includes(w.id));
+
  
           return (
             <div key={era} className="era-accordion">
@@ -53,7 +61,7 @@ function Shelf({ works, selected, availableConnections, onToggleSelect }) {
                 style={{
                   "--era-accent": colors.accent,
                   "--era-glow": colors.glow,
-                }}
+                } as React.CSSProperties}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <div style={{
@@ -104,7 +112,7 @@ function Shelf({ works, selected, availableConnections, onToggleSelect }) {
                 style={{
                   "--era-accent": colors.accent,
                   "--era-glow": colors.glow,
-                }}
+                } as React.CSSProperties}
               >
                 <div className="era-accordion-inner">
                   {eraWorks.map(work => {
@@ -114,7 +122,7 @@ function Shelf({ works, selected, availableConnections, onToggleSelect }) {
                       <div
                         key={work.id}
                         className={`work-card ${isSelected ? "selected" : ""} ${hasConnection ? "has-connection" : ""}`}
-                        style={{ "--accent": colors.accent }}
+                        style={{ "--accent": colors.accent } as React.CSSProperties}
                         onClick={() => onToggleSelect(work.id)}
                       >
                         <div style={{
